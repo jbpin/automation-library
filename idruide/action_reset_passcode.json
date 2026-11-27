@@ -1,0 +1,94 @@
+{
+  "uuid": "ae7f5947-d0dc-4d70-86e3-32f50134b3a3",
+  "name": "Clear passcode",
+  "docker_parameters": "device_reset_passcode",
+  "description": "Clear the device passcode. iOS, iPadOS, Android. Off until the connection allows it.",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Arguments",
+    "type": "object",
+    "properties": {
+      "subject_type": {
+        "type": "string",
+        "description": "What identifies the device or user",
+        "enum": [
+          "serialNumber",
+          "imei",
+          "meid",
+          "username",
+          "email"
+        ],
+        "default": "email"
+      },
+      "subject": {
+        "type": "string",
+        "description": "The serial number, IMEI, MEID, username or email"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Why, for the audit trail (e.g. the alert rule)"
+      },
+      "reference": {
+        "type": "string",
+        "description": "Id of the triggering alert or case"
+      }
+    },
+    "required": [
+      "subject_type",
+      "subject"
+    ]
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Results",
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "sent",
+          "unsupported",
+          "no_device"
+        ],
+        "description": "sent: at least one enrolled device took the command; unsupported: none of the subject's devices can do it; no_device: nothing enrolled"
+      },
+      "sent": {
+        "type": "array",
+        "description": "Enrollments that got the command",
+        "items": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string"
+            },
+            "os": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "unsupported": {
+        "type": "array",
+        "description": "Enrollments whose OS cannot do it",
+        "items": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string"
+            },
+            "os": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slug": "reset_passcode"
+}

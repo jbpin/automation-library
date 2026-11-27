@@ -1,0 +1,38 @@
+{
+  "configuration": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "idruide Secure Access",
+    "type": "object",
+    "properties": {
+      "base_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of your Secure Access hub API"
+      },
+      "api_key": {
+        "type": "string",
+        "description": "Token of a \"SOAR playbooks (Action API)\" connection: device actions"
+      },
+      "tags_api_key": {
+        "type": "string",
+        "description": "Token of a \"Your security tools (Tag API)\" connection: set and clear tags (optional)"
+      }
+    },
+    "required": [
+      "base_url",
+      "api_key"
+    ],
+    "secrets": [
+      "api_key",
+      "tags_api_key"
+    ]
+  },
+  "description": "idruide Secure Access runs device actions on devices enrolled in idruide's MDM (iOS, iPadOS, macOS, Android, Windows, ChromeOS, Linux): lock, restart, lost mode, uninstall an app, wipe… and sets tags that make a device or user non-compliant.",
+  "name": "idruide Secure Access",
+  "uuid": "dc314dc6-c9fd-4f31-bafb-73938afc1cd9",
+  "slug": "idruide-secure-access",
+  "version": "1.0.0",
+  "categories": [
+    "Endpoint"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "uuid": "1205a233-9fef-4bfb-a845-3c749aacaa8f",
+  "name": "Set tags",
+  "docker_parameters": "set_tag",
+  "description": "Replace this tool's tags on a device or user (Tag API). A tag value the connection's \"Non-compliant when\" rules fail makes the subject non-compliant: a quarantine on every OS.",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Arguments",
+    "type": "object",
+    "properties": {
+      "subject_type": {
+        "type": "string",
+        "description": "What identifies the device or user",
+        "enum": [
+          "serialNumber",
+          "imei",
+          "meid",
+          "username",
+          "email"
+        ],
+        "default": "email"
+      },
+      "subject": {
+        "type": "string",
+        "description": "The serial number, IMEI, MEID, username or email"
+      },
+      "values": {
+        "type": "object",
+        "description": "Tags to set, e.g. {\"risk\": \"critical\"}: keys in lowercase, scalar values"
+      },
+      "ttl_seconds": {
+        "type": "integer",
+        "minimum": 60,
+        "maximum": 7776000,
+        "description": "Clear the tags after this many seconds"
+      },
+      "evidence": {
+        "type": "string",
+        "description": "Link to the alert or case"
+      },
+      "reference": {
+        "type": "string",
+        "description": "Id of the triggering alert or case"
+      }
+    },
+    "required": [
+      "subject_type",
+      "subject",
+      "values"
+    ]
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Results",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "recorded, or no_profile when nothing is enrolled for the subject"
+      },
+      "values": {
+        "type": "object"
+      },
+      "expiresAt": {
+        "type": "string"
+      }
+    }
+  },
+  "slug": "set_tag"
+}

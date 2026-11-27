@@ -1,0 +1,99 @@
+{
+  "uuid": "c6d4b68d-1039-4a93-8253-5ba1ad50f7e4",
+  "name": "Uninstall an app",
+  "docker_parameters": "device_remove_app",
+  "description": "Uninstall an app. iOS, iPadOS, macOS (bundle id), Android (package name). Off until the connection allows it.",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Arguments",
+    "type": "object",
+    "properties": {
+      "subject_type": {
+        "type": "string",
+        "description": "What identifies the device or user",
+        "enum": [
+          "serialNumber",
+          "imei",
+          "meid",
+          "username",
+          "email"
+        ],
+        "default": "email"
+      },
+      "subject": {
+        "type": "string",
+        "description": "The serial number, IMEI, MEID, username or email"
+      },
+      "app": {
+        "type": "string",
+        "description": "Bundle id (Apple) or package name (Android), e.g. com.example.app"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Why, for the audit trail (e.g. the alert rule)"
+      },
+      "reference": {
+        "type": "string",
+        "description": "Id of the triggering alert or case"
+      }
+    },
+    "required": [
+      "subject_type",
+      "subject",
+      "app"
+    ]
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Results",
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "sent",
+          "unsupported",
+          "no_device"
+        ],
+        "description": "sent: at least one enrolled device took the command; unsupported: none of the subject's devices can do it; no_device: nothing enrolled"
+      },
+      "sent": {
+        "type": "array",
+        "description": "Enrollments that got the command",
+        "items": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string"
+            },
+            "os": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "unsupported": {
+        "type": "array",
+        "description": "Enrollments whose OS cannot do it",
+        "items": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string"
+            },
+            "os": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slug": "remove_app"
+}

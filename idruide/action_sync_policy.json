@@ -1,0 +1,94 @@
+{
+  "uuid": "0f46cb1d-e0a7-4d4a-9351-9f75c4d8b7a5",
+  "name": "Apply policy now",
+  "docker_parameters": "device_sync_policy",
+  "description": "Make the device apply its policy again now. Android, Linux.",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Arguments",
+    "type": "object",
+    "properties": {
+      "subject_type": {
+        "type": "string",
+        "description": "What identifies the device or user",
+        "enum": [
+          "serialNumber",
+          "imei",
+          "meid",
+          "username",
+          "email"
+        ],
+        "default": "email"
+      },
+      "subject": {
+        "type": "string",
+        "description": "The serial number, IMEI, MEID, username or email"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Why, for the audit trail (e.g. the alert rule)"
+      },
+      "reference": {
+        "type": "string",
+        "description": "Id of the triggering alert or case"
+      }
+    },
+    "required": [
+      "subject_type",
+      "subject"
+    ]
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Results",
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "sent",
+          "unsupported",
+          "no_device"
+        ],
+        "description": "sent: at least one enrolled device took the command; unsupported: none of the subject's devices can do it; no_device: nothing enrolled"
+      },
+      "sent": {
+        "type": "array",
+        "description": "Enrollments that got the command",
+        "items": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string"
+            },
+            "os": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "unsupported": {
+        "type": "array",
+        "description": "Enrollments whose OS cannot do it",
+        "items": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string"
+            },
+            "os": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slug": "sync_policy"
+}

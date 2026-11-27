@@ -1,0 +1,40 @@
+{
+  "uuid": "3453bd4c-07fb-4b40-9582-9192aa75fd76",
+  "name": "Clear tags",
+  "docker_parameters": "clear_tag",
+  "description": "Clear this tool's tags on a device or user (Tag API): cleared tags pass Compliance again.",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Arguments",
+    "type": "object",
+    "properties": {
+      "subject_type": {
+        "type": "string",
+        "description": "What identifies the device or user",
+        "enum": [
+          "serialNumber",
+          "imei",
+          "meid",
+          "username",
+          "email"
+        ],
+        "default": "email"
+      },
+      "subject": {
+        "type": "string",
+        "description": "The serial number, IMEI, MEID, username or email"
+      }
+    },
+    "required": [
+      "subject_type",
+      "subject"
+    ]
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Results",
+    "type": "object",
+    "properties": {}
+  },
+  "slug": "clear_tag"
+}
